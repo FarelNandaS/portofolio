@@ -433,16 +433,18 @@ export default function Home() {
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="md:text-start"
+            className="md:text-start flex flex-col justify-center"
           >
             <h1 className="font-extrabold text-5xl">FAREL NANDA SETIAWAN</h1>
             <h2 className="text-4xl">JUNIOR PROGRAMMER</h2>
-            <Link
-              href="#tentang"
-              className="bg-primary flex w-fit mt-2 p-2 rounded text-xl"
-            >
-              Tentang
-            </Link>
+            <div className="w-full flex justify-center md:justify-start">
+              <Link
+                href="#tentang"
+                className="bg-primary flex w-fit mt-2 p-2 rounded text-xl"
+              >
+                Tentang
+              </Link>
+            </div>
           </motion.div>
         </section>
 
