@@ -95,19 +95,19 @@ export default function Home() {
   const techStack = {
     languages: [
       { name: "JavaScript", icon: "/images/tech-stack/JavaScript.svg" },
+      { name: "Typescript", icon: "/images/tech-stack/TypeScript.svg" },
       { name: "PHP", icon: "/images/tech-stack/PHP.svg" },
       { name: "Python", icon: "/images/tech-stack/Python.svg" },
-      { name: "Typescript", icon: "/images/tech-stack/TypeScript.svg" },
     ],
     frameworks: [
-      { name: "Next.js", icon: "/images/tech-stack/NextJS.svg" },
       { name: "React", icon: "/images/tech-stack/React.svg" },
-      { name: "Tailwind CSS", icon: "/images/tech-stack/TailwindCSS.svg" },
+      { name: "Next.js", icon: "/images/tech-stack/NextJS.svg" },
       { name: "Laravel", icon: "/images/tech-stack/Laravel.svg" },
+      { name: "Tailwind CSS", icon: "/images/tech-stack/TailwindCSS.svg" },
     ],
     tools: [
       { name: "Git", icon: "/images/tech-stack/Git.svg" },
-      { name: "GitHub", icon: "/images/tech-stack/Github.svg" },
+      { name: "Docker", icon: "/images/tech-stack/Docker.svg" },
       { name: "VS Code", icon: "/images/tech-stack/VSCode.svg" },
       { name: "Postman", icon: "/images/tech-stack/Postman.svg" },
     ],
