@@ -75,10 +75,6 @@ export default function Home() {
 
   const navLinks = [
     {
-      text: "Home",
-      href: "#home",
-    },
-    {
       text: "Tentang",
       href: "#tentang",
     },
@@ -317,70 +313,103 @@ export default function Home() {
           animate={{
             y: hidden ? -100 : 0,
             opacity: hidden ? 0 : 1,
-            animationDuration: 500,
           }}
           transition={{
-            duration: 0.5,
+            duration: 0.35,
             ease: "easeOut",
           }}
-          className="flex justify-between items-center w-full p-4 fixed z-20 text-xl backdrop-blur-sm bg-primary shadow-xl"
+          className="fixed top-0 left-0 right-0 z-30 flex justify-center px-4 pt-3 md:pt-4 pointer-events-none"
         >
-          <h1 className="text-2xl font-serif">Farel Nanda Setiawan</h1>
-          <nav>
-            <ul className="hidden md:flex gap-6">
-              {navLinks.map((link, i) => (
-                <li>
-                  <Link
-                    onClick={handlerNavLink}
-                    href={link.href}
-                    className="cursor-pointer hover:underline hover:transition-all hover:duration-150 rounded p-1"
-                  >
-                    {link.text}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <button
-              aria-label="Menu Button"
-              onClick={() => {
-                (setIsOpen(!isOpen), console.log("trigger"));
-              }}
-              className="md:hidden flex justify-center items-center"
-            >
-              <Image
-                src={"/images/menu.png"}
-                alt="Menu"
-                width={30}
-                height={30}
-                className=""
-              />
-            </button>
-            <AnimatePresence>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={{ height: "auto" }}
-                  exit={{ height: 0 }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                  className="fixed top-[64px] left-0 md:hidden w-full bg-primary overflow-hidden shadow-xl border-t border-dark"
+          {/* Kapsul Utama: Menyatu antara bar atas dan dropdown mobile */}
+          <div className="pointer-events-auto w-full max-w-5xl rounded-2xl bg-primary/90 backdrop-blur-md shadow-lg border border-white/15 overflow-hidden transition-colors">
+            {/* Baris Atas (Logo & Tombol Menu) */}
+            <div className="flex justify-between items-center px-5 py-2.5">
+              <Link
+                href="#home"
+                onClick={handlerNavLink}
+                className="text-base md:text-lg font-bold tracking-tight text-white flex items-center gap-2"
+              >
+                <span>Farel Nanda</span>
+              </Link>
+
+              {/* Navigasi Desktop */}
+              <nav className="hidden md:block">
+                <ul className="flex items-center gap-1">
+                  {navLinks.map((link, i) => (
+                    <li key={i}>
+                      <Link
+                        onClick={handlerNavLink}
+                        href={link.href}
+                        className="relative px-3.5 py-1.5 text-sm font-medium text-white/85 hover:text-white rounded-xl hover:bg-white/10 transition-all duration-200 block"
+                      >
+                        {link.text}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              {/* Tombol Hamburger Mobile */}
+              <button
+                aria-label="Toggle Menu"
+                onClick={() => setIsOpen(!isOpen)}
+                className="md:hidden p-1.5 rounded-lg text-white hover:bg-white/10 transition-colors focus:outline-none"
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
                 >
-                  <ul className="flex flex-col p-4">
+                  {isOpen ? (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  ) : (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  )}
+                </svg>
+              </button>
+            </div>
+
+            {/* Lanjutan Dropdown Mobile di dalam kontainer yang sama */}
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.nav
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  className="md:hidden overflow-hidden"
+                >
+                  {/* Garis pemisah tipis antara header dan daftar link */}
+                  <div className="mx-4 border-t border-white/15" />
+
+                  <ul className="flex flex-col p-2.5 gap-1">
                     {navLinks.map((link, i) => (
-                      <li>
+                      <li key={i}>
                         <Link
                           href={link.href}
                           onClick={handlerNavLink}
-                          className="cursor-pointer hover:underline hover:transition-all hover:duration-150 rounded p-1"
+                          className="block px-3.5 py-2 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-xl transition-colors"
                         >
                           {link.text}
                         </Link>
                       </li>
                     ))}
                   </ul>
-                </motion.div>
+                </motion.nav>
               )}
             </AnimatePresence>
-          </nav>
+          </div>
         </motion.header>
         <section
           className="h-[100vh] flex flex-col md:flex-row justify-center items-center text-center gap-4 bg-[url('/images/bg-head.jpg')] bg-no-repeat bg-cover bg-fixed bg-opacity-5"
@@ -537,7 +566,7 @@ export default function Home() {
               className="group flex items-center gap-3 bg-darker text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:bg-opacity-90 hover:scale-105 transition-all duration-300 border border-white/10"
             >
               <span>Lihat Proyek Lainnya di GitHub</span>
-              
+
               {/* Icon GitHub Mini */}
               <img
                 src="https://skillicons.dev/icons?i=github"
