@@ -19,7 +19,6 @@ import LongCard from "./components/longCard";
 import "swiper/css";
 import "swiper/css/pagination";
 import Preloader from "./components/preload";
-import { desc, img, title } from "motion/react-client";
 
 export default function Home() {
   const { scrollY } = useScroll();
@@ -100,6 +99,7 @@ export default function Home() {
       { name: "Python", icon: "/images/tech-stack/Python.svg" },
     ],
     frameworks: [
+      { name: "Vue", icon: "/images/tech-stack/Vue.svg" },
       { name: "React", icon: "/images/tech-stack/React.svg" },
       { name: "Next.js", icon: "/images/tech-stack/NextJS.svg" },
       { name: "Laravel", icon: "/images/tech-stack/Laravel.svg" },
@@ -115,63 +115,63 @@ export default function Home() {
 
   const projects = [
     {
-      title: "TahuAnimeList",
-      techs: ["nextjs", "vercel"],
-      desc: "TahuAnimeList adalah aplikasi web untuk mengelola dan menjelajahi daftar anime favorit Anda. Dibangun menggunakan Next.js, aplikasi ini menyediakan antarmuka yang ramah pengguna bagi para penggemar anime.",
-      href: "https://tahuanimelist.vercel.app",
+      title: "AlwaysChat",
+      techs: ["laravel", "vue"],
+      desc: "Aplikasi chat real-time berbasis WebSocket dengan pesan terenkripsi, sehingga hanya pengirim dan penerima yang dapat membacanya. Dibangun dengan Laravel dan Vue.",
+      href: "https://github.com/FarelNandaS/AlwaysChat",
       img: {
-        src: "/images/project/tahuanimelist.webp",
-        alt: "priview tahuanimelist.webp",
+        src: "/images/project/AlwaysChat.webp",
+        alt: "Preview AlwaysChat",
+      },
+    },
+    {
+      title: "TokoKami",
+      techs: ["laravel", "react"],
+      desc: "Aplikasi toko online untuk brand sendiri, dengan fitur order, CMS, CRM, manajemen inventaris, dan panel admin. Dibangun dengan Laravel dan React.",
+      href: "https://github.com/FarelNandaS/TokoKami",
+      img: {
+        src: "/images/project/TokoKami.webp",
+        alt: "Preview TokoKami",
       },
     },
     {
       title: "Let's Discussion",
       techs: ["laravel", "tailwind"],
-      desc: "Ini adalah situs web yang berisi diskusi tentang berbagai hal, dan Anda dapat membuat akun serta mulai membuat topik tentang apa pun yang Anda inginkan. Anda juga dapat memberikan tanggapan dalam suatu topik.",
+      desc: "Platform diskusi komunitas tempat pengguna dapat membuat akun, memulai topik, dan memberi tanggapan, dilengkapi fitur trust score untuk menjaga kepercayaan antarpengguna.",
       href: "https://github.com/FarelNandaS/Discussion",
       img: {
         src: "/images/project/discussion.webp",
-        alt: "priview discussion.webp",
+        alt: "Preview Let's Discussion",
+      },
+    },
+    {
+      title: "MyMoney",
+      techs: ["nextjs", "vercel"],
+      desc: "Pencatat keuangan pribadi yang dapat berjalan offline. Data disimpan di database lokal sehingga tetap berada di tangan pengguna.",
+      href: "https://mymoney-id.vercel.app",
+      img: {
+        src: "/images/project/MyMoney.webp",
+        alt: "Preview MyMoney",
       },
     },
     {
       title: "StockinAja",
       techs: ["laravel", "react"],
-      desc: "Ini adalah website tentang management gudang yang di buat dengan laravel 13 + react starter kit. Dalam website ini anda bisa mengelola product di gudang anda dengan transparant.",
+      desc: "Aplikasi manajemen gudang untuk mengelola produk secara transparan. Dibangun dengan Laravel dan React.",
       href: "https://github.com/FarelNandaS/StockinAja",
       img: {
         src: "/images/project/StockinAja.webp",
-        alt: "priview StockinAja.webp"
-      }
-    },
-    {
-      title: "Floppy Bird",
-      techs: ["javascript"],
-      desc: "Ini adalah suatu web game yang terinspirasi dari game legendaris yaitu flappy bird. game ini saya buat untuk tujuan tugas akhir dari kelas game lab menggunakan constract yang berbasis javascript.",
-      href: "https://farelnandas.github.io/Flapy-Bird",
-      img: {
-        src: "/images/project/floppy-bird.webp",
-        alt: "priview floopy-bird.webp",
+        alt: "Preview StockinAja",
       },
     },
     {
-      title: "WeatherCek",
+      title: "TrackingKali",
       techs: ["python"],
-      desc: "Ini adalah project yang saya buat untuk belajar tentang bahasa pemerograman python. Dasar nya project ini adalah web aplikasi pemantau dan analisis cuaca yang berbasis python.",
-      href: "https://github.com/FarelNandaS/WeatherCek",
+      desc: "Aplikasi computer vision yang melacak 21 titik pada tangan secara real-time dengan MediaPipe, mengenali gestur, dan menampilkan gambar interaktif.",
+      href: "https://github.com/FarelNandaS/TrackingKali",
       img: {
-        src: "/images/project/weatherCek.webp",
-        alt: "priview WeatherCek.webp"
-      }
-    },
-    {
-      title: "MyMoney",
-      techs: ["nextjs", "vercel"],
-      desc: "Ini adalah project yang saya buat karena terinspirasi oleh teman saya. saya ingin project ini menjadi aplikasi pengelola keuangan seseorang yang sangat berguna.",
-      href: "https://mymoney-id.vercel.app",
-      img: {
-        src: "/images/project/MyMoney.webp",
-        alt: "priview MyMoney.webp",
+        src: "/images/project/TrackingKali.webp",
+        alt: "Preview TrackingKali",
       },
     },
   ];
@@ -183,7 +183,7 @@ export default function Home() {
         alt: "expo-2026",
       },
       title: "Menjadi Peserta Dalam Pameran Expo Expos Jatim 2026",
-      desc: "Pada tahun 2026, saya diberikan kesempatan lagi untuk mengikuti pameran bergengsi SMK seluruh Jatim. Setelah saya mengikuti Expo Expos Jatim 2024 saya di berikan kesempatan untuk mengikuti lagi di tahun 2026. dalam pameran ini sekolah saya mempromosikan jasa pembuatan website dan memamerkan hasil website aplikasi milik sekolah maupun individu yang menjadi peserta sebagai ajang unjuk bakat sekolah juga memamerkan sistem yang telah di pakai oleh sekolah saya. Di sana saya membawakan website aplikasi sekolah yang berisi e-presensi, e-pkl, dan banyak lain nya. Adapun website pribadi saya yang saya tampikan seperti game constract dan juga tugas akhir let's discuss saya.",
+      desc: "Pada tahun 2026, saya diberikan kesempatan lagi untuk mengikuti pameran bergengsi SMK seluruh Jatim. Setelah saya mengikuti Expo Expos Jatim 2024 saya diberikan kesempatan untuk mengikuti lagi di tahun 2026. dalam pameran ini sekolah saya mempromosikan jasa pembuatan website dan memamerkan hasil website aplikasi milik sekolah maupun individu yang menjadi peserta sebagai ajang unjuk bakat sekolah juga memamerkan sistem yang telah di pakai oleh sekolah saya. Di sana saya membawakan website aplikasi sekolah yang berisi e-presensi, e-pkl, dan banyak lainnya. Adapun website pribadi saya yang saya tampilkan seperti game Construct dan juga tugas akhir let's discuss saya.",
     },
     {
       img: {
@@ -199,15 +199,15 @@ export default function Home() {
         alt: "LKS",
       },
       title: "Mengikuti Lomba Kompetensi Siswa (LKS) 2025",
-      desc: "Pada tahun 2025, saya mengikuti sebuah lomba komptensi siswa (LKS) kota surabaya dalam bidang web technology. dalam lomba ini saya di uji dalam pemahaman pembuatan aplikasi berbasis web, yang menuntut saya untuk membuat sebuah web aplikasi full stack secara mandiri dari awal dalam waktu yang ketat, mencangkup perancangan database, pengembangan backend seperti CRUD API, dan implementasi frontend yang responsif. dalam lomba ini memberikan saya sebuah pengalaman untuk bekerja di bawah tekanan, memikirkan solusi yang paling efektif, dan memberikan pengalaman untuk berkompetisi di tingkat kota.",
+      desc: "Pada tahun 2025, saya mengikuti sebuah lomba kompetensi siswa (LKS) kota surabaya dalam bidang web technology. dalam lomba ini saya di uji dalam pemahaman pembuatan aplikasi berbasis web, yang menuntut saya untuk membuat sebuah web aplikasi full stack secara mandiri dari awal dalam waktu yang ketat, mencakup perancangan database, pengembangan backend seperti CRUD API, dan implementasi frontend yang responsif. dalam lomba ini memberikan saya sebuah pengalaman untuk bekerja di bawah tekanan, memikirkan solusi yang paling efektif, dan memberikan pengalaman untuk berkompetisi di tingkat kota.",
     },
     {
       img: {
         src: "/images/pengalaman/gamelab.webp",
         alt: "gamelab",
       },
-      title: "Mengikut Kelas Gamelab Game Developer",
-      desc: "Pada tahun 2024-2025, saya mengikuti sebuah kelas pelatihan milik Gamelab tentang game developer selama 6 bulan. dalam kelas ini saya diberikan pelatihan malalui beberapa modul mulai dari dasar javascript, membangun game melalui engine constract, dan juga game canvas dasar. dalam kelas ini saya mendapatkan pengalaman untuk membuat sebuah game dengan engine constract yang berbasis javascipt dan juga mempelajari dasar javascript hingga dapat membuat sebuah game hanya dengan javascipt.",
+      title: "Mengikuti Kelas Gamelab Game Developer",
+      desc: "Pada tahun 2024-2025, saya mengikuti sebuah kelas pelatihan milik Gamelab tentang game developer selama 6 bulan. dalam kelas ini saya diberikan pelatihan melalui beberapa modul mulai dari dasar javascript, membangun game melalui engine Construct, dan juga game canvas dasar. dalam kelas ini saya mendapatkan pengalaman untuk membuat sebuah game dengan engine Construct yang berbasis JavaScript dan juga mempelajari dasar javascript hingga dapat membuat sebuah game hanya dengan JavaScript.",
     },
     {
       img: {
@@ -215,7 +215,7 @@ export default function Home() {
         alt: "expo-2024",
       },
       title: "Menjadi Peserta Dalam Pameran Expo Expos Jatim 2024",
-      desc: "Pada tahun 2024, saya berkesempatan untuk mengikuti sebuah pameran bergengsi SMK yang diselengarakan di Grand City dan dibuat oleh provinsi Jawa Timur. Dalam kesempatan ini saya di berikan kepercayaan oleh sekolah untuk mengikuti pameran ini yang pada saat itu berkolaborasi dengan beberapa sekolah lain di Jawa Timur salah satu nya adalah SMK Telkom Malang. Dalam acara tersebut saya mempromosikan sebuah jasa hosting dan juga test security web beberapa pengunjung. Security test yang di uji seperti response test dan exploit web untuk menguji keamana website dari para pengunjung.",
+      desc: "Pada tahun 2024, saya berkesempatan untuk mengikuti sebuah pameran bergengsi SMK yang diselenggarakan di Grand City dan dibuat oleh provinsi Jawa Timur. Dalam kesempatan ini saya diberikan kepercayaan oleh sekolah untuk mengikuti pameran ini yang pada saat itu berkolaborasi dengan beberapa sekolah lain di Jawa Timur salah satu nya adalah SMK Telkom Malang. Dalam acara tersebut saya mempromosikan sebuah jasa hosting dan juga test security web beberapa pengunjung. Security test yang di uji seperti response test dan exploit web untuk menguji keamanan website dari para pengunjung.",
     },
   ];
 
@@ -281,7 +281,7 @@ export default function Home() {
     },
     {
       src: "/images/carousel/sertifikat/hacktiv8-AI-for-work-&-career.webp",
-      title: "Sertifikat hactiv8 AI for work & career",
+      title: "Sertifikat Hacktiv8 AI for work & career",
     },
   ];
 
@@ -724,7 +724,7 @@ export default function Home() {
                 </h4>
                 <ul className="space-y-2 text-sm text-base-content/80">
                   {navLinks.map((link, i) => (
-                    <li>
+                    <li key={i}>
                       <Link
                         href={link.href}
                         className="hover:text-primary transition-colors"
