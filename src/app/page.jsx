@@ -99,11 +99,10 @@ export default function Home() {
       { name: "Python", icon: "/images/tech-stack/Python.svg" },
     ],
     frameworks: [
-      { name: "Vue", icon: "/images/tech-stack/Vue.svg" },
+      { name: "Laravel", icon: "/images/tech-stack/Laravel.svg" },
       { name: "React", icon: "/images/tech-stack/React.svg" },
       { name: "Next.js", icon: "/images/tech-stack/NextJS.svg" },
-      { name: "Laravel", icon: "/images/tech-stack/Laravel.svg" },
-      { name: "Tailwind CSS", icon: "/images/tech-stack/TailwindCSS.svg" },
+      { name: "Vue", icon: "/images/tech-stack/Vue.svg" },
     ],
     tools: [
       { name: "Git", icon: "/images/tech-stack/Git.svg" },
